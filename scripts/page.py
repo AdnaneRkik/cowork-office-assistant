@@ -6,7 +6,7 @@ from expected import WEEKS
 ARMS, TASKS = run.ARMS, run.TASKS; load = lambda p: json.loads(p.read_text(encoding="utf-8")); D = {(w, a, t): load(ROOT / f"eval/runs/{w}-{a}-{t}.json") for w in WEEKS for a in ARMS for t in TASKS}
 score = {a: {w: [sum(ok for t in TASKS for _, ok, _ in run.grade(w, t, D[w, a, t])), sum(len(run.grade(w, t, D[w, a, t])) for t in TASKS)] for w in WEEKS} | {"minutes": int(sum(D[w, a, t]["seconds"] for w in WEEKS for t in TASKS) / 60 + .5)} for a in ARMS}
 inbox = {f.name: f.read_text(encoding="utf-8") for f in sorted((ROOT / "office/december/Inbox").glob("*.txt"))}
-body = lambda t: re.sub(r"^(?:(?:From|To|Subject|Date):[^\n]*\n)+\s*", "", t.strip())
+body = lambda t: re.sub(r"\s*\u2014\s*", " - ", re.sub(r"^(?:(?:From|To|Subject|Date):[^\n]*\n)+\s*", "", t.strip()))  # the stored runs keep the original text
 replies = [{"file": f, "mail": t, **{a: body(D["december", a, "replies"]["files"].get(f"Replies/{f}", "(no reply)")) for a in ARMS}} for f, t in inbox.items()]
 def late(p):  # the total for late money a report gives
     t = "\n".join(v for k, v in load(p)["files"].items() if k.endswith(".docx")); m = re.search(r"total[^$\n]{0,60}(?:late|past due|unpaid)[^$]{0,60}(\$[\d,.]+\d)|(\$[\d,.]+\d) is past due on", t, re.I); return (m[1] or m[2]).removesuffix(".00") if m else None
@@ -14,7 +14,7 @@ again = {a: [late(ROOT / f"eval/{d}/december-{a}-report.json") for d in ("runs",
 reports = {a: next(v for k, v in D["december", a, "report"]["files"].items() if k.endswith(".docx")) for a in ARMS}
 drafts = [v for _, v in sorted(D["december", "plugin", "chase"]["files"].items())]
 P = ROOT / "public"; P.mkdir(exist_ok=True)
-(P / "runs.json").write_text(json.dumps({"score": score, "replies": replies, "again": again, "drafts": drafts, "chase_said": D["december", "plugin", "chase"]["said"], "invoices": (ROOT / "office/december/invoices.csv").read_text(), "notes": (ROOT / "office/december/team-notes.txt").read_text()}, ensure_ascii=False), encoding="utf-8")
+(P / "runs.json").write_text(json.dumps({"score": score, "replies": replies, "again": again, "drafts": drafts, "invoices": (ROOT / "office/december/invoices.csv").read_text(), "notes": (ROOT / "office/december/team-notes.txt").read_text()}, ensure_ascii=False), encoding="utf-8")
 with zipfile.ZipFile(P / "quarrywick-office.plugin", "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted((ROOT / "plugin").rglob("*")):
         if f.is_file() and "__pycache__" not in f.parts and f.name != ".DS_Store": z.write(f, f.relative_to(ROOT / "plugin"))

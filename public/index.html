@@ -6,8 +6,16 @@
   <title>Office assistant for Claude Cowork: reports, late invoices, replies | Adnane R. Automations</title>
   <meta name="description" content="A plugin that teaches Claude how one company works: the Monday report, emails for late invoices and customer replies, by the company's own rules. Demo with made-up data." />
   <link rel="canonical" href="https://adnaneautomations.com/demos/cowork-office-assistant/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adnaneautomations.com/demos/cowork-office-assistant/" />
+  <meta property="og:title" content="Office assistant for Claude Cowork: reports, late invoices, replies" />
+  <meta property="og:description" content="A plugin that teaches Claude how one company works: the Monday report, emails for late invoices and customer replies, by the company's own rules. Demo with made-up data." />
+  <meta property="og:image" content="https://adnaneautomations.com/demos/cowork-office-assistant/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=1" />
+  <link rel="stylesheet" href="demo.css?v=3" />
   <style>
     .mail { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; } .mail--plugin { background: var(--ok-soft); border-color: transparent; }
     .cols h3 { font-size: 1rem; margin-bottom: 8px; } .stack > * + * { margin-top: 18px; }
@@ -20,15 +28,16 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a></div></header>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
   <main class="page">
     <span class="tag">Demo with made-up data</span>
     <h1>An office assistant for Claude Cowork</h1>
     <p class="lead">Quarrywick rents out tents. Every Monday somebody writes the report, chases late invoices and answers the inbox. This plugin teaches Claude how Quarrywick does these three jobs. It writes drafts, and a person sends them.</p>
+    <dl class="facts"><div><dt>Built with</dt><dd>Claude Cowork plugin, Python, Word</dd></div><div><dt>Useful when</dt><dd>The same office jobs come back every week</dd></div><div><dt>Test result</dt><dd>47 of 48 checks right. Without the plugin 20 of 48</dd></div></dl>
 
     <section class="panel">
       <h2>The same email, with and without the plugin</h2>
-      <p class="muted" style="margin-top:0">These are recorded answers of Claude to a made-up inbox, word for word.</p>
+      <p class="muted" style="margin-top:0">These are recorded answers of Claude to a made-up inbox. Only the dashes were changed.</p>
       <p><select id="mail" aria-label="Customer email"></select></p>
       <div class="stack"><div class="mail" id="asked"></div><div class="cols"><div><h3>Claude alone</h3><div class="mail" id="plain"></div></div><div><h3>Claude with the plugin</h3><div class="mail mail--plugin" id="plugin"></div></div></div></div>
     </section>
