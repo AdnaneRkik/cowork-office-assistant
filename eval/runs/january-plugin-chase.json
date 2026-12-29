@@ -1,0 +1,15 @@
+{
+ "asked": "It's Monday, January 11, 2027. Write the emails for our late invoices. Save each email as its own text file in a folder called Drafts, with To: and Subject: at the top. Then tell me who gets no email and why. Don't send anything.",
+ "models": [
+  "claude-haiku-4-5-20251001",
+  "claude-sonnet-5"
+ ],
+ "seconds": 48,
+ "turns": 13,
+ "refused_tools": [],
+ "said": "Two drafts were created in `Drafts/` (file paths relative to the Office folder): `Drafts/Imogen-Tate.txt` and `Drafts/Dorian-Plum.txt`.\n\n**Owner should call:** Sable Kennels ($1,275.00, I-516) — 52 days late, past the point of an email; this one needs a phone call instead.\n\n**Gets an email:**\n- Imogen Tate — $665.00 total (I-521 + I-529), **firm** reminder\n- Dorian Plum — $1,045.00 (I-524), **friendly** reminder\n\n**Gets no email:**\n- **Northgate Players** ($1,860.00, I-522) — on hold. They wrote in disputing the bill (billed for 12 heaters, only 8 were delivered) and it hasn't been resolved yet.\n- **Willa Stroud** ($310.00, I-527) — only 7 days late; office rule is to wait until day 8 before chasing.\n- **Kestrel Cycling** (I-530) — already paid on 2027-01-08, just not entered into the invoice list yet. No invoice chase needed; flag this for entering into the books.\n- **Sable Kennels** — covered above, gets a call instead of an email.\n\nNothing was sent — these are drafts only.",
+ "files": {
+  "Drafts/Dorian-Plum.txt": "To: dorian@plum.example.com\nSubject: Quarrywick invoice I-524\n\nHi Dorian,\n\na quick reminder about invoice I-524. $1,045.00 is still open.\n\nInvoice I-524, due Friday, December 25: $1,045.00 (rest)\n\nIf the payment is already on its way, please ignore this. If something is not right with the invoice, just reply and we will look into it.\n\nThe Quarrywick office\n",
+  "Drafts/Imogen-Tate.txt": "To: imogen@tate.example.com\nSubject: Quarrywick invoice I-521 and I-529 is past due\n\nHi Imogen,\n\nwe are still missing $665.00 for invoices I-521 and I-529.\n\nInvoice I-521, due Sunday, December 20: $540.00\nInvoice I-529, due Tuesday, January 5: $125.00\n\nPlease pay by Monday, January 18. If you need more time or something is not right with the invoice, reply to this email and we will find a way.\n\nThe Quarrywick office\n"
+ }
+}

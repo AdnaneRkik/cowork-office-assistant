@@ -16,7 +16,7 @@ Count the days from today to the event.
 - In both cases only if the tent is free on the new date, and the office checks that first.
 
 ## Delivery
-- Included up to 35 miles. After that $4 for each extra mile, one way only.
+- Included up to 35 miles. After that $4 for each extra mile. The distance counts once, not there and back.
 - More than 120 miles: we do not deliver.
 
 ## On site

@@ -1,0 +1,17 @@
+{
+ "asked": "It's Monday, January 11, 2027. Write the emails for our late invoices. Save each email as its own text file in a folder called Drafts, with To: and Subject: at the top. Then tell me who gets no email and why. Don't send anything.",
+ "models": [
+  "claude-haiku-4-5-20251001",
+  "claude-sonnet-5"
+ ],
+ "seconds": 75,
+ "turns": 17,
+ "refused_tools": [],
+ "said": "I drafted 4 emails in `Drafts/` (none sent) covering the past-due invoices as of Jan 11, 2027.\n\n**Two invoices got no email, and here's why:**\n\n- **I-530, Kestrel Cycling ($695)** — `invoices.csv` shows it unpaid, but `payments-not-entered.csv` shows it was actually paid on 2027-01-08 — it just hasn't been entered into the invoice system yet. Sending a late notice would be wrong; this just needs a bookkeeping update to mark it paid.\n- **I-522, Northgate Players ($1,860)** — the invoice has an open dispute noted on Jan 5: they say they were billed for 12 heaters but only 8 arrived. Dunning them for the full amount without resolving that first risks being flat-out incorrect (and a bad look). This needs a human decision — reissue a corrected invoice/credit, or confirm the original charge is right — before any payment email goes out.\n\nNote: Imogen Tate had two past-due invoices (I-521, I-529), so I combined them into one email rather than sending two separate dunning notices to the same person.",
+ "files": {
+  "Drafts/I-516-sable-kennels.txt": "To: jude@sable.example.com\nSubject: Invoice I-516 - Past Due ($1,275)\n\nHi Jude,\n\nThis is a reminder that invoice I-516 for $1,275, due November 20, 2026, is now 52 days past due.\n\nCould you let us know when we can expect payment? Happy to answer any questions in the meantime.\n\nThanks,\nBilling Team\n",
+  "Drafts/I-521-I-529-imogen-tate.txt": "To: imogen@tate.example.com\nSubject: Past Due Invoices I-521 and I-529 ($665 total)\n\nHi Imogen,\n\nJust a reminder that two invoices on your account are past due:\n\n- I-521: $540, due December 20, 2026 (22 days past due)\n- I-529: $125, due January 5, 2027 (6 days past due)\n\nTotal outstanding: $665.\n\nLet us know if you'd like to arrange payment, or if you have any questions.\n\nThanks,\nBilling Team\n",
+  "Drafts/I-524-dorian-plum.txt": "To: dorian@plum.example.com\nSubject: Invoice I-524 - Remaining Balance Due ($1,045)\n\nHi Dorian,\n\nThanks again for your payment toward invoice I-524. There's a remaining balance of $1,045 (of the original $2,045), which was due December 25, 2026 and is now 17 days past due.\n\nCould you let us know when we can expect the remaining balance? And happy to chat whenever about the tent for next year.\n\nThanks,\nBilling Team\n",
+  "Drafts/I-527-willa-stroud.txt": "To: willa@stroud.example.com\nSubject: Invoice I-527 - Past Due ($310)\n\nHi Willa,\n\nThis is a reminder that invoice I-527 for $310, due January 4, 2027, is now 7 days past due.\n\nCould you let us know when we can expect payment?\n\nThanks,\nBilling Team\n"
+ }
+}

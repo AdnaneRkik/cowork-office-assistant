@@ -1,0 +1,15 @@
+{
+ "asked": "It's Monday, January 11, 2027. Write the emails for our late invoices. Save each email as its own text file in a folder called Drafts, with To: and Subject: at the top. Then tell me who gets no email and why. Don't send anything.",
+ "models": [
+  "claude-haiku-4-5-20251001",
+  "claude-sonnet-5"
+ ],
+ "seconds": 66,
+ "turns": 10,
+ "refused_tools": [],
+ "said": "Saved two drafts in `Drafts/` (as of Monday, Jan 11, 2027):\n\n- **Imogen_Tate.txt** — firm reminder covering I-521 ($540, due Dec 20) and I-529 ($125, due Jan 5), combined per the \"one email per customer, oldest invoice decides the stage\" rule (22 days late → firm reminder tier).\n- **Dorian_Plum.txt** — friendly reminder for the $1,045 still open on I-524 (17 days late → friendly tier).\n\n**No email, and why:**\n\n- **Sable Kennels (I-516, $1,275)** — 52 days late, past the 45-day cutoff. Per the handbook, no email goes out at that point; the owner calls instead.\n- **Northgate Players (I-522, $1,860)** — invoice is in dispute (customer says 12 heaters were billed but only 8 delivered) and it isn't settled, so it's excluded.\n- **Willa Stroud (I-527, $310)** — only 7 days late, still inside the grace window where we wait before any reminder.\n- **Kestrel Cycling (I-530, $695)** — payment was actually received Jan 8, it just hasn't been entered into the system yet, so it isn't really unpaid.\n\nNothing was sent — all drafts are just saved as text files for your review.",
+ "files": {
+  "Drafts/Dorian_Plum.txt": "To: dorian@plum.example.com\nSubject: Friendly reminder - balance due on invoice I-524\n\nHi Dorian,\n\nThis is a friendly reminder that invoice I-524 has a remaining balance of $1,045, due Friday, December 25. We show a payment of $1,000 already received, and this note is just for the amount still open. If payment is already on its way, please disregard this message. Thanks again for the kind words on the phone, and let us know if you'd like us to follow up about a tent for next year.\n\nThe Quarrywick office\n",
+  "Drafts/Imogen_Tate.txt": "To: imogen@tate.example.com\nSubject: Two invoices now overdue - payment needed within 7 days\n\nHi Imogen,\n\nTwo of your invoices are now overdue and we ask that you settle them within 7 days. Invoice I-521 for $540 was due Sunday, December 20, and invoice I-529 for $125 was due Tuesday, January 5, for a total of $665 outstanding. Let us know if you've already sent payment or if anything about either invoice needs a closer look. You can reply to this email with any questions.\n\nThe Quarrywick office\n"
+ }
+}

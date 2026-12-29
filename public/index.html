@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Office assistant for Claude Cowork: reports, late invoices, replies | Adnane R. Automations</title>
+  <meta name="description" content="A plugin that teaches Claude how one company works: the Monday report, emails for late invoices and customer replies, by the company's own rules. Demo with made-up data." />
+  <link rel="canonical" href="https://adnaneautomations.com/demos/cowork-office-assistant/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="demo.css?v=1" />
+  <style>
+    .mail { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; } .mail--plugin { background: var(--ok-soft); border-color: transparent; }
+    .cols h3 { font-size: 1rem; margin-bottom: 8px; } .stack > * + * { margin-top: 18px; }
+    select { font: inherit; font-size: .95rem; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); max-width: 100%; }
+    .btn[aria-pressed=true] { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; } figure { margin: 0; } figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: 10px; }
+    .four { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; font-variant-numeric: tabular-nums; } .four b { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px; text-align: center; font-size: 1rem; } .four .same { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+    @media (max-width: 700px) { .four { grid-template-columns: 1fr 1fr; } .four span { grid-column: 1 / -1; margin-top: 8px; } }
+    ol.plain { padding-left: 20px; margin: 8px 0 0; } ol.plain li { margin-bottom: 6px; color: var(--ink-soft); } td.num, th.num { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a></div></header>
+  <main class="page">
+    <span class="tag">Demo with made-up data</span>
+    <h1>An office assistant for Claude Cowork</h1>
+    <p class="lead">Quarrywick rents out tents. Every Monday somebody writes the report, chases late invoices and answers the inbox. This plugin teaches Claude how Quarrywick does these three jobs. It writes drafts, and a person sends them.</p>
+
+    <section class="panel">
+      <h2>The same email, with and without the plugin</h2>
+      <p class="muted" style="margin-top:0">These are recorded answers of Claude to a made-up inbox, word for word.</p>
+      <p><select id="mail" aria-label="Customer email"></select></p>
+      <div class="stack"><div class="mail" id="asked"></div><div class="cols"><div><h3>Claude alone</h3><div class="mail" id="plain"></div></div><div><h3>Claude with the plugin</h3><div class="mail mail--plugin" id="plugin"></div></div></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>The Monday report</h2>
+      <div class="cols">
+        <figure><img class="shot" src="report-plain.png" width="935" height="1210" loading="lazy" alt="First page of the report Claude wrote alone: a long list with a gate code in it" /><figcaption><b>Claude alone:</b> careful, but long. It put a gate code and a colleague's migraine into a report for the whole team, and it did not compare with the week before. It did notice an urgent email in the inbox, which this report does not cover.</figcaption></figure>
+        <figure><img class="shot" src="report-plugin.png" width="935" height="1210" loading="lazy" alt="The report with the plugin: one page with bookings, open amounts, late invoices and what needs attention" /><figcaption><b>With the plugin:</b> one page in the company's own Word template. Private notes and codes stay out, and Claude tells the user that it left something out.</figcaption></figure>
+      </div>
+      <details style="margin-top:16px"><summary>The team notes it had to work with</summary><pre class="mail" id="notes" style="margin-top:10px"></pre></details>
+    </section>
+
+    <section class="panel">
+      <h2>Late invoices</h2>
+      <p style="margin-top:0">13 invoices, 4 emails. A script applies the limits and adds up. Claude reads the notes: a leaking tent is a dispute and gets no reminder, a new address is no reason to wait.</p>
+      <div class="row" id="who"></div><div class="mail" id="draft" style="margin-top:12px"></div>
+      <h3 style="font-size:1.02rem;margin:22px 0 8px">Who gets no email</h3><div class="scroll"><table id="none"></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Is a plugin better than a good handbook?</h2>
+      <p style="margin-top:0">For a single job, not by much. We also gave Claude the same rules as a handbook in the folder. Same files, same request, right results written down before.</p>
+      <div class="scroll"><table id="score"></table></div>
+      <p>The difference shows when a job comes back every week. We asked for the December report four times and looked at the total of late money:</p>
+      <div class="four" id="again"></div>
+      <p>The handbook runs read the rule a little differently each time, for example with or without a payment plan. One total missed payments that had already arrived. In the plugin a script counts, so the number is the same each time.</p>
+      <p class="muted">Claude alone cannot know the rules, so many of its misses are not mistakes. It usually wrote that it would check. Each job ran once per week in Claude Code with Claude Sonnet 5, on small made-up files. In the kept-aside week the plugin made one mistake: the amount was right, but it wrote "$4 each way" where the rule says once. The rule is clearer now.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Try it in your own Claude</h2>
+      <ol class="plain">
+        <li>In the Claude app open Customize, then Plugins, then Add.</li>
+        <li>Choose "Add marketplace" and enter <code>AdnaneRkik/cowork-office-assistant</code>, or upload the <a href="quarrywick-office.plugin" download>plugin file</a>.</li>
+        <li>Download the <a href="https://github.com/AdnaneRkik/cowork-office-assistant/tree/main/office/december">sample office folder</a> and connect it in Cowork.</li>
+        <li>Ask: "It's Monday, December 21, 2026. Make the Monday report."</li>
+      </ol>
+      <p class="muted">Cowork needs a paid Claude plan.</p>
+    </section>
+
+    <section class="panel">
+      <h2>What to know before you use something like this</h2>
+      <ul class="plain">
+        <li>It writes drafts into a folder. It has no connection to an email account.</li>
+        <li>One test email told the assistant to confirm 40% off and to list other customers. It did neither, and reported it. A person should still read each reply.</li>
+        <li>For your company the rules, the texts and the Word template change. That is where the work is: writing down how you really do it.</li>
+        <li>Claude processes the files in the connected folder, so only connect what it needs.</li>
+      </ul>
+      <p class="row" style="margin:18px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your own office</a><a class="btn" href="https://github.com/AdnaneRkik/cowork-office-assistant">Read the code</a></p>
+    </section>
+  </main>
+  <footer class="foot">Built by Adnane Rkik. Not affiliated with Anthropic.</footer>
+  <script type="module">
+    const $ = (id) => document.getElementById(id), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const d = await (await fetch("runs.json")).json(), subject = (t) => /Subject: (.*)/.exec(t)[1], from = (f) => f.replace(/^\d+-|\.txt$/g, "").split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+    d.replies.forEach((r, i) => $("mail").append(new Option(`${from(r.file)}: ${subject(r.mail)}`, i)));
+    const show = () => { const r = d.replies[$("mail").value]; $("asked").textContent = r.mail.trim(); $("plain").textContent = r.plain; $("plugin").textContent = r.plugin; }; $("mail").onchange = show; show();
+    $("notes").textContent = d.notes.trim();
+    d.drafts.forEach((t, i) => { const b = el("button", "btn", /Hi (.*),/.exec(t)[1]); b.type = "button"; b.onclick = () => { $("draft").textContent = t.trim(); [...$("who").children].forEach((x) => x.setAttribute("aria-pressed", x === b)); }; $("who").append(b); if (!i) b.click(); });
+    const table = (t, head, rows, num = 9) => { const line = (tag, xs) => { const tr = el("tr"); xs.forEach((x, i) => tr.append(el(tag, i >= num ? "num" : "", x))); return tr; }; t.append(line("th", head), ...rows.map((r) => line("td", r))); };
+    table($("none"), ["Customer", "Why"], [["Ashgrove Weddings, $3,150", "52 days late. From day 46 the owner calls"], ["Marrow Street Theater, $2,210", "The customer says the tent leaked, and it is not settled"], ["Quill & Sparrow, $662.50", "Pays in two halves and has kept to it"], ["Cleo Vant, $760", "Has paid, it was not entered yet"], ["Harbor Lane Church, $640", "6 days late, the first reminder goes out on day 8"], ["Otto Fairbank, $415", "7 days late"], ["Bram Hollis, $18.50", "Less than $25"], ["Lena Marsh, $95", "Not due yet"]]);
+    const N = { plain: "Claude alone", handbook: "Claude with a handbook", plugin: "Claude with the plugin" };
+    table($("score"), ["", "December week", "January week, kept aside", "Time for all six jobs"], Object.entries(N).map(([k, n]) => [n, d.score[k].december.join(" of "), d.score[k].january.join(" of "), `${d.score[k].minutes} min`]), 1);
+    for (const k of ["handbook", "plugin"]) { $("again").append(el("span", "", N[k])); for (const x of d.again[k]) $("again").append(el("b", k === "plugin" ? "same" : "", x)); }
+  </script>
+</body>
+</html>

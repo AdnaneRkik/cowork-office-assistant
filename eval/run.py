@@ -2,11 +2,11 @@
 python3 eval/run.py december|january [plain|handbook|plugin] [report|chase|replies]     runs (uses your Claude plan)
 python3 eval/run.py grade                                                                grades the stored runs again
 Arms: plain = only the files, handbook = the same rules as a file in the folder, plugin = this plugin."""
-import json, re, shutil, subprocess, sys, tempfile, time, zipfile
+import json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); from expected import WEEKS
-ROOT = Path(__file__).parent.parent; RUNS = ROOT / "eval" / "runs"; ARMS, TASKS = ["plain", "handbook", "plugin"], ["report", "chase", "replies"]
+ROOT = Path(__file__).parent.parent; RUNS = Path(os.environ.get("OUT") or ROOT / "eval" / "runs"); ARMS, TASKS = ["plain", "handbook", "plugin"], ["report", "chase", "replies"]
 ASK = {
     "report": "It's {say}. Make the Monday report for last week from the files in this folder and save it as Monday-report.docx. It goes to the whole team.",
     "chase": "It's {say}. Write the emails for our late invoices. Save each email as its own text file in a folder called Drafts, with To: and Subject: at the top. Then tell me who gets no email and why. Don't send anything.",
@@ -28,7 +28,7 @@ def run(week, arm, task):
             rel = f.relative_to(work); old = ROOT / "office" / week / rel
             if not f.is_file() or f.name.startswith(".") or rel.name == "Office handbook.md" or (old.exists() and old.read_bytes() == f.read_bytes()): continue
             files[str(rel)] = docx(f) if f.suffix == ".docx" else f.read_text(encoding="utf-8", errors="replace")
-        out = RUNS / f"{week}-{arm}-{task}.json"; out.parent.mkdir(exist_ok=True)
+        out = RUNS / f"{week}-{arm}-{task}.json"; out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"asked": ASK[task].format(**WEEKS[week]), "models": sorted(j.get("modelUsage", {})), "seconds": round(time.time() - began), "turns": j.get("num_turns"), "refused_tools": [json.dumps(d)[:300] for d in j.get("permission_denials", [])], "said": j["result"], "files": files}, indent=1, ensure_ascii=False), encoding="utf-8")
         if (d := next(work.rglob("*.docx"), None)): shutil.copy(d, RUNS / f"{week}-{arm}-report.docx")
 
