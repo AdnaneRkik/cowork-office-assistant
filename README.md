@@ -4,6 +4,12 @@ A plugin that teaches Claude how one company works. Quarrywick Tent Rentals does
 
 This is a demo. The company, its customers and all data are made up. [See what it wrote, next to Claude without the plugin](https://adnaneautomations.com/demos/cowork-office-assistant/).
 
+The plugin running in Claude on the web, with the sample folder attached:
+
+![Claude with the plugin: the request, the answer, and the Word file next to it](public/in-claude.png)
+
+The report it writes:
+
 ![The Monday report it wrote](public/report-plugin.png)
 
 ## Install it
