@@ -1,5 +1,5 @@
 To: {email}
-Subject: Quarrywick invoice {numbers} is past due
+Subject: Quarrywick invoice {numbers} past due
 
 Hi {name},
 

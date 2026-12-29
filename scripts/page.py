@@ -15,9 +15,11 @@ reports = {a: next(v for k, v in D["december", a, "report"]["files"].items() if 
 drafts = [v for _, v in sorted(D["december", "plugin", "chase"]["files"].items())]
 P = ROOT / "public"; P.mkdir(exist_ok=True)
 (P / "runs.json").write_text(json.dumps({"score": score, "replies": replies, "again": again, "drafts": drafts, "invoices": (ROOT / "office/december/invoices.csv").read_text(), "notes": (ROOT / "office/december/team-notes.txt").read_text()}, ensure_ascii=False), encoding="utf-8")
-with zipfile.ZipFile(P / "quarrywick-office.plugin", "w", zipfile.ZIP_DEFLATED) as z:
-    for f in sorted((ROOT / "plugin").rglob("*")):
-        if f.is_file() and "__pycache__" not in f.parts and f.name != ".DS_Store": z.write(f, f.relative_to(ROOT / "plugin"))
+def pack(out, src):
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(src.rglob("*")):
+            if f.is_file() and "__pycache__" not in f.parts and f.name != ".DS_Store": z.write(f, f.relative_to(src))
+pack(P / "quarrywick-office.plugin", ROOT / "plugin"); pack(P / "sample-office.zip", ROOT / "office/december")
 if "--pictures" in sys.argv:  # needs LibreOffice and pdftoppm
     with tempfile.TemporaryDirectory() as t:
         for a in ("plain", "plugin"):

@@ -33,11 +33,11 @@
     <span class="tag">Demo with made-up data</span>
     <h1>An office assistant for Claude Cowork</h1>
     <p class="lead">Quarrywick rents out tents. Every Monday somebody writes the report, chases late invoices and answers the inbox. This plugin teaches Claude how Quarrywick does these three jobs. It writes drafts, and a person sends them.</p>
-    <dl class="facts"><div><dt>Built with</dt><dd>Claude Cowork plugin, Python, Word</dd></div><div><dt>Useful when</dt><dd>The same office jobs come back every week</dd></div><div><dt>Test result</dt><dd>47 of 48 checks right. Without the plugin 20 of 48</dd></div></dl>
+    <dl class="facts"><div><dt>Built with</dt><dd>Claude Cowork plugin, Python, Word</dd></div><div><dt>Useful when</dt><dd>The same office jobs come back every week</dd></div><div><dt>Test result</dt><dd>47 of 48 checks right, as good as a written handbook in half the time</dd></div></dl>
 
     <section class="panel">
       <h2>The same email, with and without the plugin</h2>
-      <p class="muted" style="margin-top:0">These are recorded answers of Claude to a made-up inbox. Only the dashes were changed.</p>
+      <p class="muted" style="margin-top:0">These are recorded answers of Claude to a made-up inbox, lightly formatted.</p>
       <p><select id="mail" aria-label="Customer email"></select></p>
       <div class="stack"><div class="mail" id="asked"></div><div class="cols"><div><h3>Claude alone</h3><div class="mail" id="plain"></div></div><div><h3>Claude with the plugin</h3><div class="mail mail--plugin" id="plugin"></div></div></div></div>
     </section>
@@ -65,7 +65,7 @@
       <p>The difference shows when a job comes back every week. We asked for the December report four times and looked at the total of late money:</p>
       <div class="four" id="again"></div>
       <p>The handbook runs read the rule a little differently each time, for example with or without a payment plan. One total missed payments that had already arrived. In the plugin a script counts, so the number is the same each time.</p>
-      <p class="muted">Claude alone cannot know the rules, so many of its misses are not mistakes. It usually wrote that it would check. Each job ran once per week in Claude Code with Claude Sonnet 5, on small made-up files. In the kept-aside week the plugin made one mistake: the amount was right, but it wrote "$4 each way" where the rule says once. The rule is clearer now.</p>
+      <p class="muted">Claude alone cannot know the rules, so many of its misses are not mistakes. It usually wrote that it would check. Each job ran once per week in Claude Code with Claude Sonnet 5, on small made-up files. In the kept-aside week the plugin made one mistake: the amount was right, but it wrote "$4 each way" where the rule says once. The rule is clearer now. The four totals are from the report itself. In three of the four chat messages Claude said that the $10,051 includes a disputed invoice of $2,210, which it does not. The script now says so in its output.</p>
     </section>
 
     <section class="panel">
@@ -73,7 +73,7 @@
       <ol class="plain">
         <li>In the Claude app open Customize, then Plugins, then Add.</li>
         <li>Choose "Add marketplace" and enter <code>AdnaneRkik/cowork-office-assistant</code>, or upload the <a href="quarrywick-office.plugin" download>plugin file</a>.</li>
-        <li>Download the <a href="https://github.com/AdnaneRkik/cowork-office-assistant/tree/main/office/december">sample office folder</a> and connect it in Cowork.</li>
+        <li>Download the <a href="sample-office.zip" download>sample office folder</a>, unzip it and connect it in Cowork.</li>
         <li>Ask: "It's Monday, December 21, 2026. Make the Monday report."</li>
       </ol>
       <p class="muted">Cowork needs a paid Claude plan.</p>

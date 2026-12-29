@@ -68,7 +68,7 @@ def main():
     mails, call, none = plan(open_, hold); out = o.out or o.folder / "Drafts"; out.mkdir(parents=True, exist_ok=True)
     for kind, xs, total in mails:
         name = re.sub(r"[^A-Za-z0-9]+", "-", xs[0]["customer"]).strip("-") + ".txt"; (out / name).write_text(text(kind, xs, total, o.today), encoding="utf-8")
-        print(f"DRAFT {name}: {xs[0]['customer']}, {', '.join(x['invoice'] for x in xs)}, {money(total)}, {"friendly" if kind == "first" else "firm"} reminder")
+        print(f"DRAFT {name}: {xs[0]['customer']}, {', '.join(x['invoice'] for x in xs)}, {money(total)}, {'friendly' if kind == 'first' else 'firm'} reminder")
     for w, nr, t, why in call: print(f"OWNER CALLS {w}, {nr}, {money(t)}: {why}")
     for w, nr, t, why in none: print(f"NO EMAIL {w}, {nr}, {money(t)}: {why}")
     for x in paid: print(f"NO EMAIL {x['customer']}, {x['invoice']}: paid, please enter it in the invoice list")

@@ -39,6 +39,7 @@ What this shows, and what it does not:
 - **A good handbook in the folder is as right as the plugin.** If you do a job once, that is enough. The plugin needs about half the time, counts the same way each time, and works in every folder.
 - **The totals differ because "late" can be read in several ways**, for example with or without a payment plan. One total was simply wrong: it ignored payments that had already arrived. A script reads the rule the same way each week.
 - **The plugin made one mistake in the kept-aside week.** The amount was right, but it wrote "$4 each way" where the rule says once. The rule is clearer now, and the score above is from before.
+- **The report was right each time, the chat message was not.** In three of four December runs Claude wrote in the chat that the $10,051 includes the disputed $2,210. It does not. The script now says this in its output.
 - The grader was corrected after the first runs. It had marked right answers as wrong, such as "$1990" without a comma or a Spanish signature.
 - Each job ran once per week and version, on small made-up files, in Claude Code with Claude Sonnet 5, which loads the same plugin format. Results in your company will differ.
 

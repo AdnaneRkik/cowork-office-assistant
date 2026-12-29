@@ -61,6 +61,7 @@ def main():
     a.add_argument("--disputed", default=""); a.add_argument("--attention", type=Path); a.add_argument("--out", type=Path); a.add_argument("--template", type=Path, default=TEMPLATE); o = a.parse_args()
     d, warn = count(o.folder, o.today, [x.strip() for x in o.disputed.split(",") if x.strip()])
     for k, v in d.items(): print(f"{k}: {v}" if isinstance(v, str) else f"{k}: " + "; ".join(" | ".join(e.values()) for e in v))
+    if o.disputed: print("NOTE: the disputed amount is NOT part of late_total and late_count. Say it separately, never as 'including'.")
     for w in warn: print(f"WARNING: {w}")
     if o.do == "count": return
     lines = [x.strip().lstrip("-* ") for x in o.attention.read_text(encoding="utf-8").splitlines() if x.strip()] if o.attention else []

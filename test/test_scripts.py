@@ -19,6 +19,18 @@ class Chase(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             folder(t, invoices=[inv("I-1", "2026-12-01", 100)]); self.assertIn("on hold: broken", go(CHASE, "write", t, "2026-12-21", "--hold", "I-1=broken").stdout); r = go(CHASE, "write", t, "2026-12-21", "--hold", "I-9=x"); self.assertNotEqual(r.returncode, 0); self.assertIn("I-9", r.stderr)
 
+class Old(unittest.TestCase):
+    @unittest.skipIf(sys.version_info < (3, 12), "older Python refuses such a file by itself")
+    def test_no_quotes_that_only_new_python_accepts(self):  # Cowork may run an older Python than your computer
+        import tokenize
+        for f in (ROOT / "plugin").rglob("*.py"):
+            open_ = []
+            for k in tokenize.generate_tokens(io.StringIO(f.read_text(encoding="utf-8")).readline):
+                name = tokenize.tok_name[k.type]
+                if name in ("STRING", "FSTRING_START"): self.assertNotIn(k.string.lstrip("rbfRBF")[0], open_, f"{f.name} line {k.start[0]}")
+                if name == "FSTRING_START": open_.append(k.string.lstrip("rbfRBF"))
+                if name == "FSTRING_END": open_.pop()
+
 class Report(unittest.TestCase):
     def test_both_weeks_against_a_second_way_of_counting(self):
         for week, today, start, end, disputed in (("december", "2026-12-21", "2026-12-14", "2026-12-20", "I-491"), ("january", "2027-01-11", "2027-01-04", "2027-01-10", "I-522")):
