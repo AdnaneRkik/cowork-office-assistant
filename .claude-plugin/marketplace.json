@@ -1,0 +1,8 @@
+{
+  "name": "adnane-automations",
+  "description": "Demo plugins by Adnane Rkik. The companies in them are made up.",
+  "owner": { "name": "Adnane Rkik", "url": "https://adnaneautomations.com" },
+  "plugins": [
+    { "name": "quarrywick-office", "source": "./plugin", "description": "Demo: the Monday report, late invoices and customer replies of a made-up tent rental company, done by its own rules." }
+  ]
+}

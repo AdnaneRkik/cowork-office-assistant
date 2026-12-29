@@ -1,0 +1,25 @@
+"""Makes the Word template of the Monday report. Only needed once: afterwards the template can be changed in Word."""
+import sys, zipfile
+G, INK, SOFT, LINE = "2F5D50", "1F2A27", "5E6B67", "D5DDDA"
+def run(t, size=22, color=INK, bold=False): return f'<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>{"<w:b/>" if bold else ""}<w:color w:val="{color}"/><w:sz w:val="{size}"/></w:rPr><w:t xml:space="preserve">{t}</w:t></w:r>'
+def p(*runs, after=80, style="", align=""): return f'<w:p><w:pPr>{style}<w:spacing w:before="0" w:after="{after}"/>{f"<w:jc w:val=%s/>" % (chr(34) + align + chr(34)) if align else ""}</w:pPr>{"".join(runs)}</w:p>'
+def head(t): return p(run(t, 26, G, True), after=100, style='<w:pStyle w:val="Heading1"/><w:keepNext/>')
+def cell(w, body, fill=""): return f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/>{f"<w:shd w:val=%sclear%s w:color=%sauto%s w:fill=%s{fill}%s/>" % ((chr(34),) * 6) if fill else ""}<w:vAlign w:val="center"/></w:tcPr>{body}</w:tc>'
+def table(widths, rows): return f'<w:tbl><w:tblPr><w:tblW w:w="{sum(widths)}" w:type="dxa"/><w:tblBorders><w:bottom w:val="single" w:sz="4" w:color="{LINE}"/><w:insideH w:val="single" w:sz="4" w:color="{LINE}"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>{"".join(f"<w:gridCol w:w=%s{w}%s/>" % (chr(34), chr(34)) for w in widths)}</w:tblGrid>{"".join(rows)}</w:tbl>'
+def row(widths, texts, bold=False, fill="", color=INK, right=()): return "<w:tr><w:trPr><w:cantSplit/></w:trPr>" + "".join(cell(w, p(run(t, 21, color, bold), after=0, align="right" if i in right else ""), fill) for i, (w, t) in enumerate(zip(widths, texts))) + "</w:tr>"
+N, E = [3000, 1500, 2300, 2838], [1700, 3300, 2838, 1800]
+body = (p(run("Quarrywick Tent Rentals", 20, SOFT), after=20) + p(run("Monday report", 44, G, True), after=20) + p(run("Week of {{week}}", 24, SOFT), after=260)
+    + head("Bookings") + table(N, [row(N, ["", "Number", "Total", "Compared"], True, "EAF1EE", G, (1, 2)), row(N, ["New this week", "{{new_count}}", "{{new_total}}", "{{change}}"], right=(1, 2)), row(N, ["The week before", "{{before_count}}", "{{before_total}}", ""], right=(1, 2))])
+    + p(run("Open quotes made last week: {{quotes}}. Booked last week and cancelled again: {{cancelled}}.", 20, SOFT), after=260).replace('w:before="0"', 'w:before="100"')
+    + head("Coming up in the next 14 days, not fully paid") + table(E, [row(E, ["Date", "Customer", "Tent", "Still open"], True, "EAF1EE", G, (3,)), row(E, ["{{date}}", "{{customer}}", "{{tent}}", "{{open}}"], right=(3,)), row(E, ["Together", "", "", "{{events_open}}"], True, right=(3,))])
+    + p(run(""), after=120) + head("Late invoices") + p(run("{{late_total}}", 22, INK, True), run(" is past due on {{late_count}} invoices. In dispute, not counted: {{disputed}}."), after=260)
+    + head("What needs attention") + p(run("•  {{attention}}"), after=60))
+W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="{W}"><w:body>{body}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1200" w:right="1300" w:bottom="1000" w:left="1300" w:header="700" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>'
+styles = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="{W}"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style></w:styles>'
+R = "http://schemas.openxmlformats.org"
+with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
+    z.writestr("[Content_Types].xml", f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="{R}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>')
+    z.writestr("_rels/.rels", f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="{R}/package/2006/relationships"><Relationship Id="rId1" Type="{R}/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
+    z.writestr("word/_rels/document.xml.rels", f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="{R}/package/2006/relationships"><Relationship Id="rId1" Type="{R}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')
+    z.writestr("word/document.xml", doc); z.writestr("word/styles.xml", styles)

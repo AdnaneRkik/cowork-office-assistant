@@ -1,0 +1,7 @@
+From: mina@osei.example.com
+Date: Monday, January 11, 2027
+Subject: New date
+
+Hello, we would like to move from May 22 to May 29 (QT-2122). Is that possible and what does it cost?
+
+Mina Osei

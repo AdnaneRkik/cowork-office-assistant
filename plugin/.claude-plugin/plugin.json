@@ -1,0 +1,8 @@
+{
+  "name": "quarrywick-office",
+  "displayName": "Quarrywick Office",
+  "version": "1.0.0",
+  "description": "Demo office assistant for a made-up tent rental company: writes the Monday report, prepares emails for late invoices and answers customers by the company's own rules. It only writes drafts and sends nothing.",
+  "author": { "name": "Adnane Rkik", "url": "https://adnaneautomations.com" },
+  "license": "MIT"
+}

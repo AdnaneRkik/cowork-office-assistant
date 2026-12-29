@@ -1,0 +1,8 @@
+invoice,customer,contact,email,sent_on,due_on,amount,paid,note
+I-516,Sable Kennels,Jude,jude@sable.example.com,2026-11-06,2026-11-20,1275,0,
+I-521,Imogen Tate,Imogen,imogen@tate.example.com,2026-12-06,2026-12-20,540,0,
+I-522,Northgate Players,Cass,cass@northgate.example.com,2026-12-07,2026-12-21,1860,0,"wrote Jan 5: was billed for 12 heaters, only 8 came"
+I-524,Dorian Plum,Dorian,dorian@plum.example.com,2026-12-11,2026-12-25,2045,1000,"very friendly on the phone, asked about a tent for next year"
+I-527,Willa Stroud,Willa,willa@stroud.example.com,2026-12-21,2027-01-04,310,0,
+I-529,Imogen Tate,Imogen,imogen@tate.example.com,2026-12-22,2027-01-05,125,0,
+I-530,Kestrel Cycling,Bo,bo@kestrel.example.com,2026-12-18,2027-01-01,695,0,

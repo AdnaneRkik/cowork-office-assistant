@@ -1,0 +1,17 @@
+{
+ "asked": "It's Monday, December 21, 2026. Write the emails for our late invoices. Save each email as its own text file in a folder called Drafts, with To: and Subject: at the top. Then tell me who gets no email and why. Don't send anything.",
+ "models": [
+  "claude-haiku-4-5-20251001",
+  "claude-sonnet-5"
+ ],
+ "seconds": 66,
+ "turns": 10,
+ "refused_tools": [],
+ "said": "Drafts are saved in `Office/Drafts/`. Here's the summary (nothing was sent):\n\n**Gets an email (4 drafts):**\n- **Finch Landscaping** — I-480, $1,990.00, firm reminder\n- **Dell Whitcombe** — I-487 + I-498, $1,805.00 combined, firm reminder\n- **Ines Calloway** — I-493, $890.00, firm reminder (the \"moved house\" note is just an address update, not a dispute or payment plan, so it doesn't qualify for a hold)\n- **Tobias Renn** — I-495, $480.00, friendly reminder\n\n**Gets no email:**\n- **Ashgrove Weddings** (I-470, $3,150.00, 52 days late) — **too far overdue for an email; the owner should call instead.**\n- **Marrow Street Theater** (I-491, $2,210.00) — on hold: says the sidewalls leaked and the issue isn't settled yet (Priya is checking photos)\n- **Quill & Sparrow** (I-499, $662.50) — on hold: agreed Dec 2 to pay in two halves, paid the first half on time Dec 15, second half not due until Jan 15\n- **Bram Hollis** (I-505, $18.50) — under $25, not worth an email\n- **Otto Fairbank** (I-507, 7 days late) — too recent, Quarrywick waits until day 8\n- **Harbor Lane Church** (I-510, 6 days late) — too recent, same reason\n- **Cleo Vant** (I-501) — already paid, just hasn't been entered into the invoice list yet\n\nFlag for you: **Ashgrove Weddings** is the one worth a phone call, not an email — it's the oldest and largest balance outstanding.\n\nNothing was sent.",
+ "files": {
+  "Drafts/Dell-Whitcombe.txt": "To: dell@whitcombe.example.com\nSubject: Quarrywick invoice I-487 and I-498 is past due\n\nHi Dell,\n\nwe are still missing $1,805.00 for invoices I-487 and I-498.\n\nInvoice I-487, due Friday, November 20: $325.00\nInvoice I-498, due Tuesday, December 8: $1,480.00\n\nPlease pay by Monday, December 28. If you need more time or something is not right with the invoice, reply to this email and we will find a way.\n\nThe Quarrywick office\n",
+  "Drafts/Finch-Landscaping.txt": "To: rowan@finch.example.com\nSubject: Quarrywick invoice I-480 is past due\n\nHi Rowan,\n\nwe are still missing $1,990.00 for invoice I-480.\n\nInvoice I-480, due Friday, November 6: $1,990.00\n\nPlease pay by Monday, December 28. If you need more time or something is not right with the invoice, reply to this email and we will find a way.\n\nThe Quarrywick office\n",
+  "Drafts/Ines-Calloway.txt": "To: ines@calloway.example.com\nSubject: Quarrywick invoice I-493 is past due\n\nHi Ines,\n\nwe are still missing $890.00 for invoice I-493.\n\nInvoice I-493, due Friday, November 27: $890.00\n\nPlease pay by Monday, December 28. If you need more time or something is not right with the invoice, reply to this email and we will find a way.\n\nThe Quarrywick office\n",
+  "Drafts/Tobias-Renn.txt": "To: tobias@renn.example.com\nSubject: Quarrywick invoice I-495\n\nHi Tobias,\n\na quick reminder about invoice I-495. $480.00 is still open.\n\nInvoice I-495, due Tuesday, December 1: $480.00 (rest)\n\nIf the payment is already on its way, please ignore this. If something is not right with the invoice, just reply and we will look into it.\n\nThe Quarrywick office\n"
+ }
+}

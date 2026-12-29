@@ -1,0 +1,12 @@
+To: {email}
+Subject: Quarrywick invoice {numbers}
+
+Hi {name},
+
+a quick reminder about {invoices}. {total} is still open.
+
+{lines}
+
+If the payment is already on its way, please ignore this. If something is not right with the invoice, just reply and we will look into it.
+
+The Quarrywick office
