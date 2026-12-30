@@ -2,7 +2,7 @@
 
 A plugin that teaches Claude how one company works. Quarrywick Tent Rentals does three jobs with it every week: the Monday report as a Word file, the emails for late invoices, and replies to customers. Claude reads and writes, small scripts count, and nothing is sent without a person.
 
-This is a demo. The company, its customers and all data are made up. [See what it wrote, next to Claude without the plugin](https://adnaneautomations.com/demos/cowork-office-assistant/).
+The company is an example, with sample customers and data. [See what it wrote, next to Claude without the plugin](https://adnaneautomations.com/demos/cowork-office-assistant/).
 
 The plugin running in Claude on the web, with the sample folder attached:
 
@@ -47,7 +47,7 @@ What this shows, and what it does not:
 - **The plugin made one mistake in the kept-aside week.** The amount was right, but it wrote "$4 each way" where the rule says once. The rule is clearer now, and the score above is from before.
 - **The report was right each time, the chat message was not.** In three of four December runs Claude wrote in the chat that the $10,051 includes the disputed $2,210. It does not. The script now says this in its output.
 - The grader was corrected after the first runs. It had marked right answers as wrong, such as "$1990" without a comma or a Spanish signature.
-- Each job ran once per week and version, on small made-up files, in Claude Code with Claude Sonnet 5, which loads the same plugin format. Results in your company will differ.
+- Each job ran once per week and version, on small sample files, in Claude Code with Claude Sonnet 5, which loads the same plugin format. Results in your company will differ.
 
 ## Safety
 - It writes drafts into a folder. There is no connection to an email account.
