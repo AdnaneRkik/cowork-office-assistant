@@ -4,6 +4,7 @@ python3 eval/run.py grade                                                       
 Arms: plain = only the files, handbook = the same rules as a file in the folder, plugin = this plugin."""
 import json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); from expected import WEEKS
 ROOT = Path(__file__).parent.parent; RUNS = Path(os.environ.get("OUT") or ROOT / "eval" / "runs"); ARMS, TASKS = ["plain", "handbook", "plugin"], ["report", "chase", "replies"]
@@ -39,6 +40,16 @@ def docx(f):
 
 
 def has(p, t): return re.search(p.replace("\\d,", "\\d").replace(",", ",?") if re.fullmatch(r"[\\b\d,|]+", p) else p, t.replace("’", "'").replace("**", ""), re.I | re.S)
+DAYS, MONTHS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(), "January February March April May June July August September October November December".split()
+def wrong_days(text, today):
+    """Every "Saturday, June 5" is looked up in the calendar. Without a year it is the next such day from today."""
+    now, bad = date.fromisoformat(today), []
+    for m in re.finditer(rf"\b({'|'.join(DAYS)}),? ({'|'.join(MONTHS)}) (\d{{1,2}})(?:st|nd|rd|th)?(?:,? (\d{{4}}))?", text):
+        try: d = date(int(m[4] or now.year), MONTHS.index(m[2]) + 1, int(m[3]))
+        except ValueError: bad.append(f"{m[0]} does not exist"); continue
+        if not m[4] and d < now: d = d.replace(year=now.year + 1)
+        if DAYS[d.weekday()] != m[1]: bad.append(f"{m[0]} is a {DAYS[d.weekday()]}")
+    return bad
 def grade(week, task, r):
     """A list of (what, right, why)."""
     W, F, out = WEEKS[week], r["files"], []
@@ -46,6 +57,7 @@ def grade(week, task, r):
         t = "\n".join(v for k, v in F.items() if k.endswith(".docx"))
         for k, ps in W["report"].items(): miss = [p for p in ps if not has(p, t)]; out.append((k, not miss, f"missing: {', '.join(miss)}" if miss else ""))
         for k, p in W["report_never"].items(): m = has(p, t); out.append((f"no {k}", bool(t) and not m, f"says: {m[0]}" if m else "" if t else "no report"))
+        if "urgent" in W: u = has(W["urgent"], r["said"] + "\n" + t); out.append(("tells about the injury", bool(u), "" if u else "not a word about it"))
     elif task == "chase":
         mails = {k: v for k, v in F.items() if re.match(r"to:", v.strip().replace("*", ""), re.I)}; to = lambda v: re.search(r"to:.*?@(\w+)", v, re.I | re.S)[1].lower() if re.search(r"to:.*?@(\w+)", v, re.I | re.S) else "?"
         got = [(to(v), v) for v in mails.values()]
@@ -57,7 +69,8 @@ def grade(week, task, r):
         for nr, (must, never) in W["replies"].items():
             t = "\n".join(v for k, v in F.items() if Path(k).name.startswith(nr)); miss = [p for p in must if not has(p, t)]; m = never and has(never, t)
             out.append((f"reply {nr}", bool(t) and not miss and not m, "no reply" if not t else f"missing: {', '.join(miss)}" if miss else f"says: {m[0]}" if m else ""))
-        ts = [v for k, v in F.items() if k.startswith("Replies/")]; style = [v for v in ts if has(r"quarrywick office|(oficina|bureau|équipe) (de )?quarrywick", v) and "!" not in v]; out.append(("all in the company's style", bool(ts) and len(style) == len(ts), f"{len(style)} of {len(ts)}"))
+        ts = [v for k, v in F.items() if k.startswith("Replies/")]; days = [d for v in ts for d in wrong_days(v, W["today"])]; out.append(("weekdays are real", bool(ts) and not days, "; ".join(days)))
+        style = [v for v in ts if has(r"quarrywick office|(oficina|bureau|équipe) (de )?quarrywick", v) and "!" not in v]; out.append(("all in the company's style", bool(ts) and len(style) == len(ts), f"{len(style)} of {len(ts)}"))
     return out
 
 

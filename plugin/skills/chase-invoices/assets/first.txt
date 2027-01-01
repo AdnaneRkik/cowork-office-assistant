@@ -1,9 +1,9 @@
 To: {email}
-Subject: Quarrywick invoice {numbers}
+Subject: {title}
 
 Hi {name},
 
-a quick reminder about {invoices}. {total} is still open.
+A quick reminder about {invoices}: {total} is still open.
 
 {lines}
 

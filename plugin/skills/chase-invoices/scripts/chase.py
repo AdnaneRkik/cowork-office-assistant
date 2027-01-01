@@ -15,13 +15,32 @@ def rows(path):
     with open(path, newline="", encoding="utf-8-sig") as f: return list(csv.DictReader(f))
 
 
+def when(text, r, name):
+    """2026-11-20 or 11/20/2026. Anything else stops with the number and the text, so the list can be corrected."""
+    text = (text or "").strip()
+    try:
+        m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
+        return date(int(m[3]), int(m[1]), int(m[2])) if m else date.fromisoformat(text)
+    except ValueError: sys.exit(f"{name}: the date \"{text}\" cannot be read. Please write it like 2026-11-20 or 11/20/2026.")
+
+
+def invoices(folder):
+    """An invoice that is in the export twice counts once. With different data the script stops."""
+    seen = {}
+    for r in rows(folder / "invoices.csv"):
+        if r["invoice"] in seen and seen[r["invoice"]] != r: sys.exit(f"{r['invoice']} is in the invoice list twice with different data. Please correct the list first.")
+        if r["invoice"] in seen: print(f"WARNING: {r['invoice']} is in the invoice list twice, counted once")
+        seen[r["invoice"]] = r
+    return list(seen.values())
+
+
 def late(folder, today):
     """Every invoice that is past due and not fully paid, after the payments that are not entered yet."""
     more = {}
     for p in rows(folder / "payments-not-entered.csv"): more[p["invoice"]] = more.get(p["invoice"], 0) + Decimal(p["amount"])
     out, paid = [], []
-    for r in rows(folder / "invoices.csv"):
-        due, left = date.fromisoformat(r["due_on"]), Decimal(r["amount"]) - Decimal(r["paid"] or 0) - more.get(r["invoice"], 0)
+    for r in invoices(folder):
+        due, left = when(r["due_on"], r, r["invoice"]), Decimal(r["amount"]) - Decimal(r["paid"] or 0) - more.get(r["invoice"], 0)
         x = {**r, "due": due, "left": left, "days": (today - due).days}
         if x["days"] > 0: (out if left > 0 else paid).append(x)
     return out, [x for x in paid if x["invoice"] in more]
@@ -50,7 +69,7 @@ def text(kind, xs, total, today):
     lines = "\n".join(f"Invoice {x['invoice']}, due {day(x['due'])}: {money(x['left'])}{' (rest)' if x['left'] != Decimal(x['amount']) else ''}" for x in xs)
     name = xs[0]["contact"]
     return (TEXTS / f"{kind}.txt").read_text(encoding="utf-8").format(
-        email=xs[0]["email"], name=name, numbers=" and ".join(nr), total=money(total), lines=lines, deadline=day(today + timedelta(days=TIME)),
+        email=xs[0]["email"], name=name, title=("Invoices " if several else "Invoice ") + " and ".join(nr), are="are" if several else "is", total=money(total), lines=lines, deadline=day(today + timedelta(days=TIME)),
         invoices=("invoices " if several else "invoice ") + " and ".join(nr))
 
 

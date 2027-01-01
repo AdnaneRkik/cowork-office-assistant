@@ -38,5 +38,5 @@ The customer still gets a short reply: a person from the office will be in touch
 - "Hi" and the first name. In other languages the usual friendly greeting.
 - The answer comes in the first sentence, the reason after it.
 - 3 to 7 sentences, plain words. No exclamation marks.
-- Write dates like "Saturday, June 5".
+- Write dates like "Saturday, June 5". The weekday comes from the script.
 - Sign with: The Quarrywick office

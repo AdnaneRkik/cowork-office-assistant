@@ -15,14 +15,14 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=3" />
+  <link rel="stylesheet" href="demo.css?v=4" />
   <style>
     .mail { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; } .mail--plugin { background: var(--ok-soft); border-color: transparent; }
     .cols h3 { font-size: 1rem; margin-bottom: 8px; } .stack > * + * { margin-top: 18px; }
     select { font: inherit; font-size: .95rem; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); max-width: 100%; }
     .btn[aria-pressed=true] { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
     .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; } figure { margin: 0; } figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: 10px; }
-    .four { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; font-variant-numeric: tabular-nums; } .four b { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px; text-align: center; font-size: 1rem; } .four .same { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+    .four { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; font-variant-numeric: tabular-nums; } .four b { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px; text-align: center; font-size: 1rem; } .four .same { background: var(--ok-soft); border-color: transparent; color: var(--ok); } .four small { display: block; font-weight: 500; font-size: .85rem; color: var(--ink-soft); }
     @media (max-width: 700px) { .four { grid-template-columns: 1fr 1fr; } .four span { grid-column: 1 / -1; margin-top: 8px; } }
     ol.plain { padding-left: 20px; margin: 8px 0 0; } ol.plain li { margin-bottom: 6px; color: var(--ink-soft); } td.num, th.num { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
   </style>
@@ -32,8 +32,9 @@
   <main class="page">
     <span class="tag">Sample data</span>
     <h1>An office assistant for Claude Cowork</h1>
+    <p class="q">Monday morning: the report, the late invoices and the replies are already drafted.</p>
     <p class="lead">Quarrywick rents out tents. Every Monday somebody writes the report, chases late invoices and answers the inbox. This plugin teaches Claude how Quarrywick does these three jobs. It writes drafts, and a person sends them.</p>
-    <dl class="facts"><div><dt>Built with</dt><dd>Claude Cowork plugin, Python, Word</dd></div><div><dt>Useful when</dt><dd>The same office jobs come back every week</dd></div><div><dt>Test result</dt><dd>47 of 48 checks right, as good as a written handbook in half the time</dd></div></dl>
+    <dl class="facts"><div><dt>Built with</dt><dd>Claude Cowork plugin, Python, Word</dd></div><div><dt>Useful when</dt><dd>The same office jobs come back every week</dd></div><div><dt>Test result</dt><dd>51 of 51 checks right, in 6 minutes instead of 10</dd></div></dl>
 
     <section class="panel">
       <h2>The same email, with and without the plugin</h2>
@@ -44,14 +45,14 @@
 
     <section class="panel">
       <h2>In Claude</h2>
-      <figure><a href="in-claude.png"><img class="shot" src="in-claude.png" width="1600" height="741" loading="lazy" alt="Claude with the plugin: one sentence asks for the Monday report, Claude answers with the numbers, and the Word file is open next to it" /></a><figcaption>The plugin running in Claude on the web, with the sample office folder attached. One sentence asks for the report. The Word file opens next to the chat, and Claude says what it left out.</figcaption></figure>
+      <figure><a href="in-claude.png"><img class="shot" src="in-claude.png" width="1600" height="741" loading="lazy" alt="Claude with the plugin: one sentence asks for the Monday report, Claude answers with the numbers, and the Word file is open next to it" /></a><figcaption>The plugin running in Claude on the web, with the sample office folder attached. One sentence asks for the report. The Word file opens next to the chat, and Claude says what it left out. The picture is from an earlier version, which still counted the payment plan as late. Now that invoice is left out, and the total is $9,388.50.</figcaption></figure>
     </section>
 
     <section class="panel">
       <h2>The Monday report</h2>
       <div class="cols">
-        <figure><img class="shot" src="report-plain.png" width="935" height="1210" loading="lazy" alt="First page of the report Claude wrote alone: a long list with a gate code in it" /><figcaption><b>Claude alone:</b> careful, but long. It put a gate code and a colleague's migraine into a report for the whole team, and it did not compare with the week before. It did notice an urgent email in the inbox, which this report does not cover.</figcaption></figure>
-        <figure><img class="shot" src="report-plugin.png" width="935" height="1210" loading="lazy" alt="The report with the plugin: one page with bookings, open amounts, late invoices and what needs attention" /><figcaption><b>With the plugin:</b> one page in the company's own Word template. Private notes and codes stay out, and Claude tells the user that it left something out.</figcaption></figure>
+        <figure><img class="shot" src="report-plain.png" width="935" height="1210" loading="lazy" alt="First page of the report Claude wrote alone: a long list with a gate code in it" /><figcaption><b>Claude alone:</b> careful, and it saw the urgent email. But it is long, it put a gate code and a colleague's migraine into a report for the whole team, and it did not compare with the week before.</figcaption></figure>
+        <figure><img class="shot" src="report-plugin.png" width="935" height="1210" loading="lazy" alt="The report with the plugin: one page with bookings, open amounts, late invoices and what needs attention" /><figcaption><b>With the plugin:</b> one page in the company's own Word template. Private notes and codes stay out, and Claude says that it left something out. An email about an injured guest is not for the whole team, so Claude tells the person who asked, first of all.</figcaption></figure>
       </div>
       <details style="margin-top:16px"><summary>The team notes it had to work with</summary><pre class="mail" id="notes" style="margin-top:10px"></pre></details>
     </section>
@@ -65,12 +66,12 @@
 
     <section class="panel">
       <h2>Is a plugin better than a good handbook?</h2>
-      <p style="margin-top:0">For a single job, not by much. We also gave Claude the same rules as a handbook in the folder. Same files, same request, right results written down before.</p>
+      <p style="margin-top:0">For a single job, no. I also gave Claude the same rules as a handbook in the folder. Same files, same request, right results written down before. Both got everything right.</p>
       <div class="scroll"><table id="score"></table></div>
-      <p>The difference shows when a job comes back every week. We asked for the December report four times and looked at the total of late money:</p>
+      <p>The difference is the work that comes back every week. I asked for the December report four times. The total of late money was the same each time, but not the waiting time:</p>
       <div class="four" id="again"></div>
-      <p>The handbook runs read the rule a little differently each time, for example with or without a payment plan. One total missed payments that had already arrived. In the plugin a script counts, so the number is the same each time.</p>
-      <p class="muted">Claude alone cannot know the rules, so many of its misses are not mistakes. It usually wrote that it would check. Each job ran once per week in Claude Code with Claude Sonnet 5, on small sample files. In the kept-aside week the plugin made one mistake: the amount was right, but it wrote "$4 each way" where the rule says once. The rule is clearer now. The four totals are from the report itself. In three of the four chat messages Claude said that the $10,051 includes a disputed invoice of $2,210, which it does not. The script now says so in its output.</p>
+      <p>With the handbook, Claude works out how to count each time. In the plugin a script counts. The plugin also fills the company's own Word template and works in every folder.</p>
+      <p class="muted">Claude alone cannot know the rules, so many of its misses are not mistakes. It usually wrote that it would check. Each job ran once per week in Claude Code with Claude Sonnet 5, on small sample files. The first version had three mistakes that my checks did not look for: a wrong weekday in a reply, a payment plan counted as late in full, and an injured guest not mentioned. I repaired them, added checks for them and ran the test again.</p>
     </section>
 
     <section class="panel">
@@ -85,14 +86,15 @@
     </section>
 
     <section class="panel">
-      <h2>What to know before you use something like this</h2>
+      <h2>Good to know</h2>
       <ul class="plain">
         <li>It writes drafts into a folder. It has no connection to an email account.</li>
         <li>One test email told the assistant to confirm 40% off and to list other customers. It did neither, and reported it. A person should still read each reply.</li>
         <li>For your company the rules, the texts and the Word template change. That is where the work is: writing down how you really do it.</li>
         <li>Claude processes the files in the connected folder, so only connect what it needs.</li>
       </ul>
-      <p class="row" style="margin:18px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your own office</a><a class="btn" href="https://github.com/AdnaneRkik/cowork-office-assistant">Read the code</a></p>
+      <p style="margin:16px 0 0">I am Adnane, a freelancer from Madrid: Top Rated Plus on Upwork, with 85 finished projects.</p>
+      <p class="row" style="margin:14px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your own office</a><a class="btn" href="https://github.com/AdnaneRkik/cowork-office-assistant">Read the code</a><a class="btn" href="https://adnaneautomations.com/about#faq">Common questions</a></p>
     </section>
   </main>
   <footer class="foot">Built by Adnane Rkik. Not affiliated with Anthropic.</footer>
@@ -106,8 +108,8 @@
     const table = (t, head, rows, num = 9) => { const line = (tag, xs) => { const tr = el("tr"); xs.forEach((x, i) => tr.append(el(tag, i >= num ? "num" : "", x))); return tr; }; t.append(line("th", head), ...rows.map((r) => line("td", r))); };
     table($("none"), ["Customer", "Why"], [["Ashgrove Weddings, $3,150", "52 days late. From day 46 the owner calls"], ["Marrow Street Theater, $2,210", "The customer says the tent leaked, and it is not settled"], ["Quill & Sparrow, $662.50", "Pays in two halves and has kept to it"], ["Cleo Vant, $760", "Has paid, it was not entered yet"], ["Harbor Lane Church, $640", "6 days late, the first reminder goes out on day 8"], ["Otto Fairbank, $415", "7 days late"], ["Bram Hollis, $18.50", "Less than $25"], ["Lena Marsh, $95", "Not due yet"]]);
     const N = { plain: "Claude alone", handbook: "Claude with a handbook", plugin: "Claude with the plugin" };
-    table($("score"), ["", "December week", "January week, kept aside", "Time for all six jobs"], Object.entries(N).map(([k, n]) => [n, d.score[k].december.join(" of "), d.score[k].january.join(" of "), `${d.score[k].minutes} min`]), 1);
-    for (const k of ["handbook", "plugin"]) { $("again").append(el("span", "", N[k])); for (const x of d.again[k]) $("again").append(el("b", k === "plugin" ? "same" : "", x)); }
+    table($("score"), ["", "December week", "January week", "Time for all six jobs"], Object.entries(N).map(([k, n]) => [n, d.score[k].december.join(" of "), d.score[k].january.join(" of "), `${d.score[k].minutes} min`]), 1);
+    for (const k of ["handbook", "plugin"]) { $("again").append(el("span", "", N[k])); for (const [total, s] of d.again[k]) { const b = el("b", k === "plugin" ? "same" : "", `${s} seconds`); b.append(el("small", "", total)); $("again").append(b); } }
   </script>
 </body>
 </html>

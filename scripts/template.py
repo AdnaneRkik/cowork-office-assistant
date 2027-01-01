@@ -12,7 +12,7 @@ body = (p(run("Quarrywick Tent Rentals", 20, SOFT), after=20) + p(run("Monday re
     + head("Bookings") + table(N, [row(N, ["", "Number", "Total", "Compared"], True, "EAF1EE", G, (1, 2)), row(N, ["New this week", "{{new_count}}", "{{new_total}}", "{{change}}"], right=(1, 2)), row(N, ["The week before", "{{before_count}}", "{{before_total}}", ""], right=(1, 2))])
     + p(run("Open quotes made last week: {{quotes}}. Booked last week and cancelled again: {{cancelled}}.", 20, SOFT), after=260).replace('w:before="0"', 'w:before="100"')
     + head("Coming up in the next 14 days, not fully paid") + table(E, [row(E, ["Date", "Customer", "Tent", "Still open"], True, "EAF1EE", G, (3,)), row(E, ["{{date}}", "{{customer}}", "{{tent}}", "{{open}}"], right=(3,)), row(E, ["Together", "", "", "{{events_open}}"], True, right=(3,))])
-    + p(run(""), after=120) + head("Late invoices") + p(run("{{late_total}}", 22, INK, True), run(" is past due on {{late_count}} invoices. In dispute, not counted: {{disputed}}."), after=260)
+    + p(run(""), after=120) + head("Late invoices") + p(run("{{late_total}}", 22, INK, True), run(" is past due on {{late_count}} invoices. In dispute, not counted: {{disputed}}. Due later by agreement, not counted: {{later}}."), after=260)
     + head("What needs attention") + p(run("•  {{attention}}"), after=60))
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="{W}"><w:body>{body}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1200" w:right="1300" w:bottom="1000" w:left="1300" w:header="700" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>'

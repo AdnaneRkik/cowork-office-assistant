@@ -8,6 +8,8 @@ The plugin running in Claude on the web, with the sample folder attached:
 
 ![Claude with the plugin: the request, the answer, and the Word file next to it](public/in-claude.png)
 
+The picture is from an earlier version, which still counted an invoice on a payment plan as late. Now that invoice is left out, and the total is $9,388.50.
+
 The report it writes:
 
 ![The Monday report it wrote](public/report-plugin.png)
@@ -31,23 +33,22 @@ To use it for another company, change the rules, the texts in `assets/` and the 
 ## Results
 Same files, same request, three ways. The right results were written down before Claude saw the files ([eval/expected.py](eval/expected.py)). Fixed rules compare, no AI is involved in grading.
 <!-- results -->
-| | December week | January week, kept aside | Time for all six jobs |
+| | December week | January week | Time for all six jobs |
 |---|---|---|---|
-| Claude alone, only the files | 11 of 27 | 9 of 21 | 13 min |
-| Claude with the rules as a handbook in the folder | 26 of 27 | 21 of 21 | 12 min |
-| Claude with this plugin | 27 of 27 | 20 of 21 | 6 min |
+| Claude alone, only the files | 14 of 29 | 10 of 22 | 13 min |
+| Claude with the rules as a handbook in the folder | 29 of 29 | 22 of 22 | 10 min |
+| Claude with this plugin | 29 of 29 | 22 of 22 | 6 min |
 
-The total of late money in the December report, asked four times: with the handbook $11,473.50, $9,388.50, $9,370, $9,370. With the plugin $10,051, $10,051, $10,051, $10,051.
+The December report, asked four times. With the handbook: 133 s, 142 s, 167 s, 211 s, late money $9,388.50. With the plugin: 56 s, 64 s, 37 s, 46 s, late money $9,388.50.
 <!-- end -->
 
 What this shows, and what it does not:
-- **Claude alone does not know the company's rules**, so many of its misses are not mistakes. In its replies it usually said that it would check. In the report it noticed an urgent email in the inbox, which the plugin's report does not cover. But it put a gate code and a colleague's migraine into a report for the whole team.
-- **A good handbook in the folder is as right as the plugin.** If you do a job once, that is enough. The plugin needs about half the time, counts the same way each time, and works in every folder.
-- **The totals differ because "late" can be read in several ways**, for example with or without a payment plan. One total was simply wrong: it ignored payments that had already arrived. A script reads the rule the same way each week.
-- **The plugin made one mistake in the kept-aside week.** The amount was right, but it wrote "$4 each way" where the rule says once. The rule is clearer now, and the score above is from before.
-- **The report was right each time, the chat message was not.** In three of four December runs Claude wrote in the chat that the $10,051 includes the disputed $2,210. It does not. The script now says this in its output.
-- The grader was corrected after the first runs. It had marked right answers as wrong, such as "$1990" without a comma or a Spanish signature.
-- Each job ran once per week and version, on small sample files, in Claude Code with Claude Sonnet 5, which loads the same plugin format. Results in your company will differ.
+- **Claude alone does not know the company's rules**, so many of its misses are not mistakes. In its replies it usually said that it would check. But it put a gate code and a colleague's migraine into a report for the whole team.
+- **A good handbook in the folder is as right as the plugin.** If you do a job once, that is enough. For a job that comes back every week the plugin is faster, because a script does the counting: the report took 37 to 64 seconds instead of 133 to 211. It also fills the company's own Word template and works in every folder.
+- **The first version had mistakes that my checks did not look for.** A later review found them: one reply named the wrong weekday, a payment plan counted as late in full, and an email about an injured guest was not mentioned to the person who asked for the report. I repaired the plugin and the handbook, added checks for these cases and ran both again. The runs of Claude alone are from the first test, graded with the new checks.
+- **The January week was kept aside** until the first test was done. The plugin got 20 of 21 there and wrote "$4 each way" where the rule says once. After the repair it gets all of them, but it is no longer a week that nobody had looked at.
+- The grader was corrected too. At first it marked some right answers as wrong, such as "$1990" without a comma or a Spanish signature.
+- Each job ran once per week and version, the December report four times, on small sample files, in Claude Code with Claude Sonnet 5, which loads the same plugin format. Results in your company will differ.
 
 ## Safety
 - It writes drafts into a folder. There is no connection to an email account.

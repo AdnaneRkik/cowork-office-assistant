@@ -1,12 +1,12 @@
 To: {email}
-Subject: Quarrywick invoice {numbers} past due
+Subject: {title} {are} past due
 
 Hi {name},
 
-we are still missing {total} for {invoices}.
+We have not yet received {total} for {invoices}.
 
 {lines}
 
-Please pay by {deadline}. If you need more time or something is not right with the invoice, reply to this email and we will find a way.
+Please pay by {deadline}. If you need more time or something is not right with the invoice, reply to this email and we will sort it out together.
 
 The Quarrywick office
