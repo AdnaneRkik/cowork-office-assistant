@@ -1,5 +1,7 @@
 # Office assistant for Claude Cowork
 
+[![Tests](https://github.com/AdnaneRkik/cowork-office-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/AdnaneRkik/cowork-office-assistant/actions/workflows/tests.yml)
+
 A plugin that teaches Claude how one company works. Quarrywick Tent Rentals does three jobs with it every week: the Monday report as a Word file, the emails for late invoices, and replies to customers. Claude reads and writes, small scripts count, and nothing is sent without a person.
 
 The company is an example, with sample customers and data. [See what it wrote, next to Claude without the plugin](https://adnaneautomations.com/demos/cowork-office-assistant/).
