@@ -10,8 +10,6 @@ The plugin running in Claude on the web, with the sample folder attached:
 
 ![Claude with the plugin: the request, the answer, and the Word file next to it](public/in-claude.png)
 
-The picture is from an earlier version, which still counted an invoice on a payment plan as late. Now that invoice is left out, and the total is $9,388.50.
-
 The report it writes:
 
 ![The Monday report it wrote](public/report-plugin.png)
